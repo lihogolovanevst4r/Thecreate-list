@@ -145,13 +145,13 @@ function renderAccounts(){
  const accounts=Object.entries(USERS).sort(([a],[b])=>a.localeCompare(b));
  $('accountList').innerHTML=accounts.length?accounts.map(([name,account])=>{
   const role=typeof account==='object'?(account.role||'player'):'player';
-  const controls=role==='admin'?'':'<button class="alt" data-account-action="rename" data-account-name="'+esc(name)+'">Rename</button><button class="no" data-account-action="delete" data-account-name="'+esc(name)+'">Delete</button>';
+  const controls=!isCreator()||role==='admin'?'':'<button class="alt" data-account-action="rename" data-account-name="'+esc(name)+'">Rename</button><button class="no" data-account-action="delete" data-account-name="'+esc(name)+'">Delete</button>';
   return `<div class="item row"><span class="grow">${esc(name)}</span><span class="pill">${esc(role)}</span>${controls}</div>`
  }).join(''):'<p class="small muted">No accounts found.</p>';
  document.querySelectorAll('#accountList [data-account-action]').forEach(button=>button.onclick=()=>button.dataset.accountAction==='rename'?renameAccount(button.dataset.accountName):deleteAccount(button.dataset.accountName))
 }
 window.renameAccount=async target=>{
- if(d.role!=='admin')return alert('Only the owner can rename accounts.');
+ if(!isCreator())return alert('Only ThecreatingguyK can rename accounts.');
  const updated=prompt('Enter a new username (3–18 letters, numbers, or underscores):',target);
  if(updated===null)return;
  const newName=updated.trim();
@@ -162,7 +162,7 @@ window.renameAccount=async target=>{
  alert(target+' was renamed to '+newName+'.')
 };
 window.deleteAccount=async target=>{
- if(d.role!=='admin')return alert('Only the owner can delete accounts.');
+ if(!isCreator())return alert('Only ThecreatingguyK can delete accounts.');
  if(!confirm('Permanently delete '+target+' and their submissions and completions? This cannot be undone.'))return;
  check(await sb.rpc('admin_delete_account',{target}));
  await load();

@@ -12,7 +12,9 @@ declare
 begin
   if not exists (
     select 1 from public.profiles
-    where id = auth.uid() and role = 'admin'
+    where id = auth.uid()
+      and role = 'admin'
+      and lower(name) = 'thecreatingguyk'
   ) then
     raise exception 'Only the list owner can rename accounts.';
   end if;
@@ -74,7 +76,9 @@ declare
 begin
   if not exists (
     select 1 from public.profiles
-    where id = auth.uid() and role = 'admin'
+    where id = auth.uid()
+      and role = 'admin'
+      and lower(name) = 'thecreatingguyk'
   ) then
     raise exception 'Only the list owner can delete accounts.';
   end if;
