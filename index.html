@@ -99,6 +99,12 @@ window.demote=name=>{if(d.role!=='admin')return alert('Only the owner can manage
 document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()==='a'){e.preventDefault();page('admin')}});
 $('account').onclick=()=>{if(d.user)openProfile(d.user);else auth()};render();
 </script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+ <script>
+document.getElementById('levels').insertAdjacentHTML('beforebegin','<p id="illRules" class="muted"><b>ILL rules:</b> levels must need less than 20 CPS.</p>');
+const showIllRules=()=>document.getElementById('illRules').style.display=list==='ill'?'block':'none';
+document.querySelectorAll('[data-list]').forEach(b=>b.addEventListener('click',showIllRules));
+showIllRules();
+</script>
 <script>
 const sb=supabase.createClient('https://atktuhxhdbuzymzseqrl.supabase.co','sb_publishable_erOQ1i1lMZ61OyxU4ucsdA_Dm3wkyU3');
 USERS={};let me=null,snap={};
